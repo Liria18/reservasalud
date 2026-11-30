@@ -1,0 +1,11 @@
+== EVIDENCIA E1 · alumno=E025 · repo=Liria18/reservasalud · rama=docs/ia-y-evidencias · commit=75f5801 · hora=2026-11-30T19:33:29Z
+== QUÉ DEMUESTRA: Versiones del equipo
+== ORDEN: bash -c python3 --version; git --version; docker --version; docker compose version; make --version | head -1
+
+Python 3.12.3
+git version 2.43.0
+Docker version 29.8.1, build 4a63305
+Docker Compose version v5.5.1
+GNU Make 4.3
+
+== CÓDIGO DE SALIDA: 0
