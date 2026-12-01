@@ -133,6 +133,25 @@ Hotspot: servicio_citas.py (unas 15 veces más que main.py). El 80 % de sus camb
   - E14b y E14c: la fusión sin aprobación se rechaza, con `REVIEW_REQUIRED` (PR #29).
   - Los PR #28 y #29 se cerraron sin fusionar.
 
+### Parte J · Revisión final y Release
+- Antes de publicar, SonarQube marcaba en `main` 1 vulnerabilidad (`secrets:S6698`, Blocker): la contraseña de la URL por defecto en `api/app.py`, la misma que había señalado la revisión de la IA (E8, punto 2). La corregí en su propio PR (`fix(seguridad)`), con una prueba unitaria para mantener la cobertura del código nuevo. SonarQube quedó en 0 vulnerabilidades y seguridad A.
+- Plan de ACS cerrado (PR #35): G0 a G3 «Implantado (Lab 2)» y columna v1.0.0 de §12 rellena:
+
+  | Métrica | v0.9 | v1.0.0 |
+  |---|---|---|
+  | V(G) máxima | 13 | 8 |
+  | Pruebas | 1 | 52 |
+  | Cobertura | sin medir | 99,3 % |
+  | Contratos de arquitectura | 0 | 3 cumplidos |
+  | Vulnerabilidades altas | 1 | 0 |
+  | CVE altas en dependencias | 4 | 0 |
+  | Deuda | 0,2 % | 0,0 % |
+  | Security issues | 9 (E) | 0 (A) |
+
+  RC-3 confirmado (5,1 ms/prueba). `pyproject.toml` en la versión 1.0.0.
+- `scripts/verificar_lab2.sh`: 31 OK y solo faltaba la E15, que se guarda después de la Release.
+- Release **v1.0.0** con notas generadas a partir de los PR y el paquete `evidencias-lab2-E025.tar.gz` con su `.sha256` adjuntos: https://github.com/Liria18/reservasalud/releases/tag/v1.0.0 (E15).
+
 ### Qué me bloqueó y cómo lo resolví
 - Semgrep tardó 6 minutos en una ejecución (el runner estaba lento); no hizo falta relanzarlo.
 - En la prueba de G0 con import-linter, el hook de Ruff habría borrado el import sin usar antes de que llegara import-linter: añadí `# noqa: F401` para que la prueba fuera válida.

@@ -1,0 +1,7 @@
+== EVIDENCIA E15 · alumno=E025 · repo=Liria18/reservasalud · rama=docs/evidencia-e15 · commit=2290194 · hora=2026-12-01T18:42:07Z
+== QUÉ DEMUESTRA: Release v1.0.0 con notas y paquete de evidencias
+== ORDEN: gh release view v1.0.0 --json tagName,url,assets
+
+{"assets":[{"apiUrl":"https://api.github.com/repos/Liria18/reservasalud/releases/assets/818729176","contentType":"application/x-gtar","createdAt":"2026-12-01T18:42:04Z","digest":"sha256:2f359a1c6a03f3bed006b77f32f923b5b1ff367aad13297dc89327fa492bd19c","downloadCount":0,"id":"RA_kwDOWB2oCM4wzNDY","label":"","name":"evidencias-lab2-E025.tar.gz","size":12415,"state":"uploaded","updatedAt":"2026-12-01T18:42:04Z","url":"https://github.com/Liria18/reservasalud/releases/download/v1.0.0/evidencias-lab2-E025.tar.gz"},{"apiUrl":"https://api.github.com/repos/Liria18/reservasalud/releases/assets/818729177","contentType":"application/octet-stream","createdAt":"2026-12-01T18:42:04Z","digest":"sha256:d4c41e7c0066b2b08fc31b0a865c7e8a7dbb69b4355d0a3adc82cfa839e8c943","downloadCount":0,"id":"RA_kwDOWB2oCM4wzNDZ","label":"","name":"evidencias-lab2-E025.tar.gz.sha256","size":94,"state":"uploaded","updatedAt":"2026-12-01T18:42:04Z","url":"https://github.com/Liria18/reservasalud/releases/download/v1.0.0/evidencias-lab2-E025.tar.gz.sha256"}],"tagName":"v1.0.0","url":"https://github.com/Liria18/reservasalud/releases/tag/v1.0.0"}
+
+== CÓDIGO DE SALIDA: 0

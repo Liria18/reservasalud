@@ -25,3 +25,4 @@
 | E14a | G1: Semgrep bloquea SQL construido con cadenas | [E14a_20261201T181649Z.txt](E14a_20261201T181649Z.txt) | `4c0f4d2` | https://github.com/Liria18/reservasalud/actions/runs/46712733313 · PR https://github.com/Liria18/reservasalud/pull/28 (cerrado sin fusionar) |
 | E14b | G3: la fusión sin aprobación se rechaza | [E14b_20261201T181816Z.txt](E14b_20261201T181816Z.txt) | `0b9c733` | https://github.com/Liria18/reservasalud/pull/29 (cerrado sin fusionar) |
 | E14c | G3: estado del PR sin aprobación | [E14c_20261201T181817Z.txt](E14c_20261201T181817Z.txt) | `0b9c733` | https://github.com/Liria18/reservasalud/pull/29 (cerrado sin fusionar) |
+| E15 | Release v1.0.0 con notas y paquete de evidencias | [E15_20261201T184207Z.txt](E15_20261201T184207Z.txt) | `2290194` | https://github.com/Liria18/reservasalud/releases/tag/v1.0.0 |
