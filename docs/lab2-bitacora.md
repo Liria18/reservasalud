@@ -117,3 +117,22 @@ Hotspot: servicio_citas.py (unas 15 veces más que main.py). El 80 % de sus camb
 
 
 ## Sesión 4 (Partes I y J)
+
+**Fecha:** 01/12/2026
+
+### Parte I · Gates G0 a G3
+- **G0** (`.pre-commit-config.yaml`, hooks fijados por SHA): la primera pasada corrigió espacios y saltos de línea en 4 documentos; la segunda, todo Passed. G0 bloqueó un commit real: Gitleaks marcó `sonar.projectKey` (identificador público) como `generic-api-key`. Lo resolví con `.gitleaksignore` por fingerprint y justificado, sin `--no-verify`.
+- **G1 y G2** (`.github/workflows/calidad.yml`, `.semgrep/reservasalud.yml` y `sonar-project.properties`): análisis automático de SonarQube desactivado y `SONAR_TOKEN` como secreto.
+  - Primer pipeline del PR #27: 3 jobs en verde y **Trivy en rojo**, con 4 HIGH en python-multipart 0.0.17 (E13a).
+  - Nadie la usaba, así que la eliminé (`pip-compile`) y lo documenté en la ADR-0003. Con eso, 4 checks en verde (E13b).
+- **G3**: CODEOWNERS (@Liria18 y @ireneyss) y el ruleset «main protegida» endurecido: 1 aprobación de un code owner, descartar aprobaciones antiguas, aprobación del último push, conversaciones resueltas y los 4 checks obligatorios con la rama al día.
+- **Pruebas de fuego:**
+  - E12a: Gitleaks bloquea un `ghp_…` falso.
+  - E12b: import-linter bloquea `import sqlalchemy` en el dominio.
+  - E14a: Semgrep bloquea con `sql-construida-con-cadenas` (PR #28); también falla la prueba de seguridad de la Parte E.
+  - E14b y E14c: la fusión sin aprobación se rechaza, con `REVIEW_REQUIRED` (PR #29).
+  - Los PR #28 y #29 se cerraron sin fusionar.
+
+### Qué me bloqueó y cómo lo resolví
+- Semgrep tardó 6 minutos en una ejecución (el runner estaba lento); no hizo falta relanzarlo.
+- En la prueba de G0 con import-linter, el hook de Ruff habría borrado el import sin usar antes de que llegara import-linter: añadí `# noqa: F401` para que la prueba fuera válida.

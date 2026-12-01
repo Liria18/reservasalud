@@ -1,0 +1,9 @@
+== EVIDENCIA E14b · alumno=E025 · repo=Liria18/reservasalud · rama=test/fuego-g3 · commit=0b9c733 · hora=2026-12-01T18:18:16Z
+== QUÉ DEMUESTRA: G3: la fusión sin aprobación se rechaza
+== ORDEN: gh pr merge --squash
+
+X Pull request Liria18/reservasalud#29 is not mergeable: the head branch is not up to date with the base branch.
+To have the pull request merged after all the requirements have been met, add the `--auto` flag.
+To use administrator privileges to immediately merge the pull request, add the `--admin` flag.
+
+== CÓDIGO DE SALIDA: 1
