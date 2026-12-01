@@ -11,7 +11,7 @@ Cada cambio de este plan se hace por Pull Request, como el código.
 | Versión | Fecha | Autor | Cambios |
 |---|---|---|---|
 | 0.0 | — | — | Plantilla vacía |
-| 0.1 | 2026-12-01 | E025 (responsable de calidad de citas-api) | Primera versión: alcance con la línea base medida (Parte C), requisitos RC-1 a RC-5, marco normativo, roles, Definition of Done, inicio de la estrategia de pruebas, gates G0 a G6, seguridad, línea base de métricas, riesgos y revisión |
+| 0.1 | 2026-12-01 | E025 (responsable de calidad de citas-api) | Primera versión: alcance con la línea base medida (Parte C), requisitos RC-1 a RC-5, marco normativo, roles, Definition of Done, inicio de la estrategia de pruebas, gates G0 a G6, seguridad, línea base de métricas, riesgos y revisión. Ajustes tras la revisión del PR #9: RC-3 provisional, métricas DORA y procedimiento break-glass |
 
 ## 1. Propósito, alcance y contexto  ·  Lab 2
 
@@ -45,13 +45,13 @@ Cada cambio de este plan se hace por Pull Request, como el código.
 |---|---|---|---|---|---|
 | RC-1 | Seguridad · Confidencialidad | Proteger los datos de salud → ¿hay vulnerabilidades graves abiertas? | 0 vulnerabilidades altas o críticas abiertas más allá del plazo de §8 | Semgrep y Trivy en G1, SonarQube Cloud en G2, Dependabot y avisos GHSA | 1 inyección SQL alta y 4 CVE altas |
 | RC-2 | Mantenibilidad · Modularidad | Que la arquitectura no se degrade → ¿respeta el código las capas? | 0 contratos de arquitectura rotos en main | import-linter en G0 y G1 | Sin contratos (todo en una clase) |
-| RC-3 | Mantenibilidad · Capacidad para ser probado | Poder cambiar las reglas sin miedo → ¿se prueban sin infraestructura y de forma determinista? | Las reglas de reservar y cancelar se prueban con dobles: suite unitaria en verde con Docker parado, ≤ 50 ms por prueba de media y 0 pruebas que dependan del reloj real | `pytest -m "not caracterizacion"` con los contenedores parados y `scripts/medir_suites.sh` (E10) | 0 pruebas unitarias; 2 de los 5 caminos de `cancelar` no se pueden probar de forma determinista |
+| RC-3 | Mantenibilidad · Capacidad para ser probado | Poder cambiar las reglas sin miedo → ¿se prueban sin infraestructura y de forma determinista? | Las reglas de reservar y cancelar se prueban con dobles: suite unitaria en verde con Docker parado, ≤ 50 ms por prueba de media (umbral provisional, se confirma con la medición de E10) y 0 pruebas que dependan del reloj real | `pytest -m "not caracterizacion"` con los contenedores parados y `scripts/medir_suites.sh` (E10) | 0 pruebas unitarias; 2 de los 5 caminos de `cancelar` no se pueden probar de forma determinista |
 | RC-4 | Mantenibilidad · Capacidad para ser analizado y modificado | No empeorar al cambiar → ¿el código nuevo es simple y está probado? | Código nuevo: V(G) ≤ 10 por función, cobertura ≥ 80 %, 0 issues nuevos y duplicación ≤ 3 % | Ruff C901 en G0 y G1; quality gate «Sonar way» en G2 | V(G) máxima 13; cobertura 0 % |
 | RC-5 | Fiabilidad · Disponibilidad; Eficiencia de desempeño · Comportamiento temporal | Que reservar funcione → ¿cuántas reservas fallan o tardan? | *(Borrador, se medirá en el Lab 5)* SLO «Reservar cita»: ≥ 99,5 % de `POST /citas` sin error 5xx y p95 < 800 ms en una ventana de 28 días | Métricas y trazas en producción (Lab 5) | No medible todavía: no hay observabilidad |
 
 Justificación de los umbrales con la línea base:
 - RC-1 usa los plazos del plan, porque hoy hay una vulnerabilidad alta confirmada.
-- RC-3 fija 50 ms porque una prueba con dobles no toca la red, y así distingue claramente las unitarias de las de caracterización.
+- RC-3 fija 50 ms porque una prueba con dobles no toca la red, y así distingue claramente las unitarias de las de caracterización. Es un umbral provisional: se fijará con la media medida en E10 (Parte G, `scripts/medir_suites.sh`) y, si hace falta, se ajustará en la v0.2, dejando constancia en la tabla de versiones.
 - RC-4 usa V(G) ≤ 10, el umbral clásico de McCabe y el valor por defecto de Ruff: solo `reservar` (13) lo supera hoy. El resto de condiciones son las de «Sonar way» sobre código nuevo («Clean as You Code»).
 - RC-5 es un borrador: no se copia el SLO del plan v3.2 porque citas-api todavía no tiene datos de producción.
 
@@ -127,6 +127,12 @@ Técnicas de diseño de casos: partición de equivalencia y valores límite (hor
 
 Siguiendo el Tema 3 (§3.8.5), los gates entran de forma progresiva. El ruleset empezó en modo blando (PR obligatorio, 0 aprobaciones) y se endurece en la Parte I, cuando los checks ya se han visto funcionar.
 
+**Procedimiento de excepción (break-glass).** Saltarse un gate (por ejemplo, `git commit --no-verify` en G0 o fusionar con un check en rojo) solo se permite ante una emergencia de producción y con la autorización del Tech Lead:
+1. Antes de saltarlo (o, si no es posible, en las 24 h siguientes) se abre un Issue con la etiqueta `break-glass` que indica el gate, el motivo, el PR o commit afectado, el riesgo aceptado y quién lo autoriza.
+2. El PR enlaza ese Issue en el apartado «Quality gates» de su plantilla.
+3. En un plazo máximo de 7 días se abre un PR que vuelve a dejar el gate en verde y cierra el Issue.
+4. Las excepciones del periodo se revisan en cada revisión del plan (§14).
+
 ## 8. Seguridad y cadena de suministro  ·  Lab 2 y Lab 4
 
 **Plazos de corrección** (desde que se confirma la vulnerabilidad; plan de ReservaSalud, Tema 3 §3.8.4):
@@ -174,6 +180,10 @@ Pendiente (Lab 5).
 | Security issues (SonarQube) | 9 (rating E) | |
 | Bus factor de `servicio_citas.py` | 1 (80 % de una persona) | |
 | Commits con Conventional Commits | 4 de 15 | |
+| Lead time for changes (DORA) | Sin medir (Lab 5) | |
+| Change failure rate (DORA) | Sin medir (Lab 5) | |
+
+Las métricas de entrega (DORA) se medirán desde el Lab 5, cuando haya despliegues. Se dejan ya en la tabla para que se vea qué se va a medir.
 
 ## 13. Riesgos  ·  Lab 2
 
