@@ -67,7 +67,7 @@ Justificación de los umbrales con la línea base:
   - ReservaSalud presta un servicio TIC al sector sanitario.
   - Si supera el umbral de mediana empresa estará obligada directamente.
   - Aunque no lo supere, sus clientes sujetos a NIS2 le exigirán por contrato medidas de seguridad en la cadena de suministro (art. 21.2.d).
-  
+
   Este plan adopta desde ya esas medidas: SAST, SCA, gestión de vulnerabilidades con plazos y respuesta a incidentes.
 - **ENS (RD 311/2022).** Solo si una clínica o un servicio de salud público contrata el SaaS. Se revisará en el Lab 4.
 - **AI Act (Reglamento (UE) 2024/1689).** El plan del Tema 3 clasifica la IA de sugerencia de huecos como de **riesgo mínimo**. En el Lab 3 se comprobará si esa clasificación se mantiene:

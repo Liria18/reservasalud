@@ -34,5 +34,5 @@ Elegimos la **opción 3**:
   - Si aparece cualquier `ignore_imports` sin su ADR.
   - Si un contrato roto llega a `main` (RC-2 > 0).
   - Si el hook de G0 tarda más de 5 s y el equipo empieza a usar `--no-verify`.
-  
+
   En cualquiera de esos casos, revisaremos esta decisión.

@@ -1,0 +1,5 @@
+# Falsos positivos revisados de Gitleaks (G0). Cada línea es la huella (fingerprint) de un hallazgo.
+# sonar.projectKey es el identificador PÚBLICO del proyecto en SonarQube Cloud (aparece en su URL),
+# no una credencial: la regla generic-api-key lo marca solo por su entropía. El token real
+# (SONAR_TOKEN) vive únicamente como secreto de GitHub Actions.
+sonar-project.properties:generic-api-key:3
