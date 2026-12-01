@@ -27,6 +27,17 @@ He leído la política de uso de IA de la asignatura.
 - **Qué hace (con mis palabras; línea a línea si es corto):** es una revisión tipo PR de 20 comentarios agrupados en seguridad, diseño, fiabilidad, pruebas, rendimiento y estilo, cada uno con línea, principio, gravedad y propuesta. Detecta la inyección SQL de historial como bloqueante, la falta de inversión de dependencias, la duración duplicada, el solapamiento de citas y la falta de pruebas. No acepté ninguna propuesta sin comprobarla: la clasifiqué con pruebas en docs/revision-estructural.md.
 - **Evidencia de ejecución:** docs/evidencias/lab2/E8_revision-ia.md y la tabla de auditoría de docs/revision-estructural.md, donde cada clasificación se apoya en una línea del código, una prueba de caracterización (E6, E7a/E7b) o una ejecución
 
+## Entrada 3
+
+- **Herramienta:** Claude (Anthropic), en el chat
+- **Prompt (literal, copiado tal cual):**
+  «Tengo ReservarCita en aplicacion/citas.py que recibe repo, notificador y reloj por el constructor. ¿Cómo escribo CancelarCita y ConsultarHistorial con el mismo patrón, sin cambiar el comportamiento del servicio heredado (mismo SMS de cancelación y teléfono sin espacios en el historial)?»
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** las clases `CancelarCita` y `ConsultarHistorial` de src/citas_api/aplicacion/citas.py (commit cd30321)
+- **Dónde lo usé (parte, archivo o pregunta):** Parte G, Paso G.3, src/citas_api/aplicacion/citas.py
+- **Propósito (para qué lo necesitaba):** escribir los dos casos de uso que la guía deja al estudiante, sin cambiar el comportamiento que fijan las pruebas de caracterización
+- **Qué hace (con mis palabras; línea a línea si es corto):** CancelarCita recibe repo, notificador y reloj por el constructor (inyección de dependencias). Al llamarla con un id: 1) pide la cita al repositorio y, si no existe, lanza CitaNoEncontrada("La cita no existe"), que la API traduce a 404; 2) lee el reloj una sola vez y llama a comprobar_cancelable, que aplica en el mismo orden que el heredado «ya cancelada», «ya ha pasado» y «menos de 24 h» (OperacionNoPermitida → 409); 3) guarda la cita con estado «cancelada» mediante actualizar; 4) envía por el notificador el SMS «Cita cancelada» con el mismo texto que el heredado (especialidad, fecha dd/mm/aaaa, hora y Ref.). ConsultarHistorial solo necesita el repositorio: quita los espacios del teléfono con replace(" ", "") y devuelve repo.historial(tel). Ninguna de las dos importa SQLAlchemy ni smtplib: solo hablan con los puertos.
+- **Evidencia de ejecución:** docs/evidencias/lab2/E9_*.txt (33 pruebas de caracterización en verde sin servicio_citas.py, incluidas las de cancelar y las del historial) y E10b_*.txt (pruebas unitarias en verde con Docker parado: test_cancelar_una_cita_inexistente…, test_cancelar_una_cita_pasada…, test_cancelar_dos_veces…, test_cancelar_con_24_horas_o_mas…[24h01m y 24h exactas], test_cancelar_con_23h59m_se_rechaza y test_historial_quita_los_espacios_del_telefono)
+
 <!--
 Si usáis IA: borrad la línea «No he usado IA.» y copiad el bloque de abajo una vez por cada uso,
 numerando las entradas (## Entrada 1, ## Entrada 2…). La entrada de ejemplo sin tocar no cuenta.
