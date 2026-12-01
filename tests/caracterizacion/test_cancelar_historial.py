@@ -34,12 +34,16 @@ def test_cancelar_dos_veces_devuelve_409(cliente):
     assert r.json() == {"detail": "La cita ya estaba cancelada"}
 
 
-def test_cancelar_una_cita_inexistente_devuelve_404(cliente, buzon_sms):
+def test_cancelar_una_cita_inexistente_devuelve_404_sin_tocar_las_demas(cliente, buzon_sms):
+    cliente.post("/citas", json=solicitud(telefono="600111555"))
+
     r = cliente.delete("/citas/999")
 
     assert r.status_code == 404
     assert r.json() == {"detail": "La cita no existe"}
-    assert buzon_sms.mensajes() == []
+    historial = cliente.get("/pacientes/600111555/citas").json()
+    assert [c["estado"] for c in historial] == ["activa"]
+    assert len(buzon_sms.mensajes()) == 1  # solo el SMS de la reserva, ninguno de cancelación
 
 
 def test_una_cita_cancelada_libera_el_hueco(cliente):
@@ -90,12 +94,24 @@ def test_historial_ordenado_por_fecha_y_con_estado(cliente):
 
 
 def test_historial_admite_espacios_en_el_telefono(cliente):
-    cliente.post("/citas", json=solicitud(telefono="600 111 444"))
+    inicio = dia_laborable(hora=10)
+    cita = cliente.post(
+        "/citas", json=solicitud(telefono="600 111 444", inicio=inicio.isoformat())
+    ).json()
 
     r = cliente.get("/pacientes/600 111 444/citas")
 
     assert r.status_code == 200
-    assert len(r.json()) == 1
+    assert r.json() == [
+        {
+            "id": cita["id"],
+            "profesional": "Dr. Pablo Santos",
+            "especialidad": "dermatologia",
+            "inicio": inicio.isoformat(),
+            "fin": inicio.replace(minute=30).isoformat(),
+            "estado": "activa",
+        }
+    ]
 
 
 def test_paciente_sin_citas_recibe_lista_vacia(cliente):
