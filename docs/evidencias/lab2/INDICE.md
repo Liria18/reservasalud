@@ -11,3 +11,4 @@
 | E7a | Prueba de inyección SQL en rojo antes de corregir | [E7a_20261201T144948Z.txt](E7a_20261201T144948Z.txt) | `bbb54c8` |  |
 | E7b | Prueba de inyección SQL en verde tras la consulta parametrizada | [E7b_20261201T145031Z.txt](E7b_20261201T145031Z.txt) | `bbb54c8` |  |
 | E6 | Suite de caracterización completa en verde | [E6_20261201T145032Z.txt](E6_20261201T145032Z.txt) | `bbb54c8` |  |
+| E6 | Suite de caracterización completa en verde (versión final tras la revisión) | [E6_20261201T145849Z.txt](E6_20261201T145849Z.txt) | `821b015` |  |
