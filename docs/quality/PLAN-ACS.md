@@ -12,6 +12,7 @@ Cada cambio de este plan se hace por Pull Request, como el código.
 |---|---|---|---|
 | 0.0 | — | — | Plantilla vacía |
 | 0.1 | 2026-12-01 | E025 (responsable de calidad de citas-api) | Primera versión: alcance con la línea base medida (Parte C), requisitos RC-1 a RC-5, marco normativo, roles, Definition of Done, inicio de la estrategia de pruebas, gates G0 a G6, seguridad, línea base de métricas, riesgos y revisión. Ajustes tras la revisión del PR #9: RC-3 provisional, métricas DORA y procedimiento break-glass |
+| 0.1 (cierre Lab 2) | 2026-12-01 | E025 | G0 a G3 implantados y probados (E2, E12 a E14); columna v1.0.0 de §12; RC-3 confirmado con E10 (5,1 ms/prueba); dependencias sin uso eliminadas (ADR-0003); sin credenciales en el código (S6698) |
 
 ## 1. Propósito, alcance y contexto  ·  Lab 2
 
@@ -45,7 +46,7 @@ Cada cambio de este plan se hace por Pull Request, como el código.
 |---|---|---|---|---|---|
 | RC-1 | Seguridad · Confidencialidad | Proteger los datos de salud → ¿hay vulnerabilidades graves abiertas? | 0 vulnerabilidades altas o críticas abiertas más allá del plazo de §8 | Semgrep y Trivy en G1, SonarQube Cloud en G2, Dependabot y avisos GHSA | 1 inyección SQL alta y 4 CVE altas |
 | RC-2 | Mantenibilidad · Modularidad | Que la arquitectura no se degrade → ¿respeta el código las capas? | 0 contratos de arquitectura rotos en main | import-linter en G0 y G1 | Sin contratos (todo en una clase) |
-| RC-3 | Mantenibilidad · Capacidad para ser probado | Poder cambiar las reglas sin miedo → ¿se prueban sin infraestructura y de forma determinista? | Las reglas de reservar y cancelar se prueban con dobles: suite unitaria en verde con Docker parado, ≤ 50 ms por prueba de media (umbral provisional, se confirma con la medición de E10) y 0 pruebas que dependan del reloj real | `pytest -m "not caracterizacion"` con los contenedores parados y `scripts/medir_suites.sh` (E10) | 0 pruebas unitarias; 2 de los 5 caminos de `cancelar` no se pueden probar de forma determinista |
+| RC-3 | Mantenibilidad · Capacidad para ser probado | Poder cambiar las reglas sin miedo → ¿se prueban sin infraestructura y de forma determinista? | Las reglas de reservar y cancelar se prueban con dobles: suite unitaria en verde con Docker parado, ≤ 50 ms por prueba de media (confirmado con E10: 5,1 ms de media) y 0 pruebas que dependan del reloj real | `pytest -m "not caracterizacion"` con los contenedores parados y `scripts/medir_suites.sh` (E10) | 0 pruebas unitarias; 2 de los 5 caminos de `cancelar` no se pueden probar de forma determinista |
 | RC-4 | Mantenibilidad · Capacidad para ser analizado y modificado | No empeorar al cambiar → ¿el código nuevo es simple y está probado? | Código nuevo: V(G) ≤ 10 por función, cobertura ≥ 80 %, 0 issues nuevos y duplicación ≤ 3 % | Ruff C901 en G0 y G1; quality gate «Sonar way» en G2 | V(G) máxima 13; cobertura 0 % |
 | RC-5 | Fiabilidad · Disponibilidad; Eficiencia de desempeño · Comportamiento temporal | Que reservar funcione → ¿cuántas reservas fallan o tardan? | *(Borrador, se medirá en el Lab 5)* SLO «Reservar cita»: ≥ 99,5 % de `POST /citas` sin error 5xx y p95 < 800 ms en una ventana de 28 días | Métricas y trazas en producción (Lab 5) | No medible todavía: no hay observabilidad |
 
@@ -117,10 +118,10 @@ Técnicas de diseño de casos: partición de equivalencia y valores límite (hor
 
 | Gate | Criterio | Umbral | Acción | Responsable | Evidencia | Estado |
 |---|---|---|---|---|---|---|
-| G0 · Pre-commit | Estilo, formato, secretos y arquitectura antes de cada commit | 0 errores de Ruff, 0 secretos (Gitleaks), 0 contratos rotos (import-linter), YAML/TOML válidos, archivos < 500 KB | Hard local: el commit no se crea. `--no-verify` solo con break-glass | Autor | `.pre-commit-config.yaml`; E12a y E12b | En implantación (Lab 2) |
-| G1 · Integración en cada PR | Build, estilo, arquitectura, pruebas, SAST y SCA | 100 % de las pruebas en verde; 0 hallazgos ERROR de Semgrep (p/python y reglas propias); 0 CVE HIGH/CRITICAL con corrección disponible (Trivy) | Hard: checks obligatorios del ruleset | Autor (corrige); Tech Lead (mantiene el pipeline) | `.github/workflows/calidad.yml`; E13a, E13b y E14a | En implantación (Lab 2) |
-| G2 · Calidad del código nuevo | Quality gate «Sonar way» (Clean as You Code) | Código nuevo: 0 issues nuevos, 100 % de hotspots revisados, cobertura ≥ 80 %, duplicación ≤ 3 % | Hard: check obligatorio con `sonar.qualitygate.wait=true` | Autor | `sonar-project.properties`; check «G2 · SonarQube Cloud»; E13b | En implantación (Lab 2) |
-| G3 · Revisión | Aprobación de un propietario del código | ≥ 1 aprobación de un code owner sobre el último push, sin conversaciones abiertas y con la rama al día | Hard: ruleset de main | Revisora asignada | `.github/CODEOWNERS`, ruleset «main protegida»; E14b y E14c | En implantación (Lab 2) |
+| G0 · Pre-commit | Estilo, formato, secretos y arquitectura antes de cada commit | 0 errores de Ruff, 0 secretos (Gitleaks), 0 contratos rotos (import-linter), YAML/TOML válidos, archivos < 500 KB | Hard local: el commit no se crea. `--no-verify` solo con break-glass | Autor | `.pre-commit-config.yaml`; E12a y E12b | **Implantado (Lab 2)** |
+| G1 · Integración en cada PR | Build, estilo, arquitectura, pruebas, SAST y SCA | 100 % de las pruebas en verde; 0 hallazgos ERROR de Semgrep (p/python y reglas propias); 0 CVE HIGH/CRITICAL con corrección disponible (Trivy) | Hard: checks obligatorios del ruleset | Autor (corrige); Tech Lead (mantiene el pipeline) | `.github/workflows/calidad.yml`; E13a, E13b y E14a | **Implantado (Lab 2)** |
+| G2 · Calidad del código nuevo | Quality gate «Sonar way» (Clean as You Code) | Código nuevo: 0 issues nuevos, 100 % de hotspots revisados, cobertura ≥ 80 %, duplicación ≤ 3 % | Hard: check obligatorio con `sonar.qualitygate.wait=true` | Autor | `sonar-project.properties`; check «G2 · SonarQube Cloud»; E13b | **Implantado (Lab 2)** |
+| G3 · Revisión | Aprobación de un propietario del código | ≥ 1 aprobación de un code owner sobre el último push, sin conversaciones abiertas y con la rama al día | Hard: ruleset de main | Revisora asignada | `.github/CODEOWNERS`, ruleset «main protegida»; E14b y E14c | **Implantado (Lab 2)** |
 | G4 · Artefacto y despliegue | Imagen firmada, escaneada y desplegada por GitOps | A definir en el Lab 4 | Hard | Tech Lead | — | Planificado (Lab 4) |
 | G5 · Pruebas avanzadas | E2E, mutación, contratos y evaluación del asistente de IA | A definir en el Lab 3 | Soft → hard | Autor | — | Planificado (Lab 3) |
 | G6 · Producción | Canary y presupuesto de error del SLO | A definir en el Lab 5 | Hard (rollback automático) | Tech Lead | — | Planificado (Lab 5) |
@@ -170,16 +171,16 @@ Pendiente (Lab 5).
 
 | Métrica | Línea base v0.9 (01/12/2026) | v1.0.0 (Parte J) |
 |---|---|---|
-| V(G) máxima (Ruff C901) | 13 (`reservar`) | |
-| Pruebas automáticas (casos) | 1 | |
-| Cobertura | Sin medir | |
-| Contratos de arquitectura | 0 | |
-| Vulnerabilidades altas/críticas abiertas (código) | 1 (inyección SQL) | |
-| CVE altas en dependencias | 4 (python-multipart 0.0.17) | |
-| Ratio de deuda técnica (SonarQube) | 0,2 % (A) | |
-| Security issues (SonarQube) | 9 (rating E) | |
-| Bus factor de `servicio_citas.py` | 1 (80 % de una persona) | |
-| Commits con Conventional Commits | 4 de 15 | |
+| V(G) máxima (Ruff C901) | 13 (`reservar`) | 8 (`validar_solicitud`) |
+| Pruebas automáticas (casos) | 1 | 52 (33 de caracterización + 19 unitarias) |
+| Cobertura | Sin medir | 99,3 % (SonarQube Cloud) |
+| Contratos de arquitectura | 0 | 3 cumplidos, 0 rotos (import-linter) |
+| Vulnerabilidades altas/críticas abiertas (código) | 1 (inyección SQL) | 0 (inyección corregida en #15; credencial por defecto S6698 eliminada) |
+| CVE altas en dependencias | 4 (python-multipart 0.0.17) | 0 (dependencia eliminada, ADR-0003; 0 alertas de Dependabot) |
+| Ratio de deuda técnica (SonarQube) | 0,2 % (A) | 0,0 % (A, 0 min) |
+| Security issues (SonarQube) | 9 (rating E) | 0 (rating A) |
+| Bus factor de `servicio_citas.py` | 1 (80 % de una persona) | Archivo eliminado. En `src/` el 95 % de las líneas son de E025 (bus factor 1, ahora mitigado con 33 pruebas de caracterización, 3 ADR y CODEOWNERS con 2 propietarios) |
+| Commits con Conventional Commits | 4 de 15 | 16 de 18 desde `lab2-inicio` (los 2 restantes son merge commits de GitHub) |
 | Lead time for changes (DORA) | Sin medir (Lab 5) | |
 | Change failure rate (DORA) | Sin medir (Lab 5) | |
 
