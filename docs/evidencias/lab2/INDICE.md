@@ -12,3 +12,4 @@
 | E7b | Prueba de inyección SQL en verde tras la consulta parametrizada | [E7b_20261201T145031Z.txt](E7b_20261201T145031Z.txt) | `bbb54c8` |  |
 | E6 | Suite de caracterización completa en verde | [E6_20261201T145032Z.txt](E6_20261201T145032Z.txt) | `bbb54c8` |  |
 | E6 | Suite de caracterización completa en verde (versión final tras la revisión) | [E6_20261201T145849Z.txt](E6_20261201T145849Z.txt) | `821b015` |  |
+| E8 | Revisión de la IA tal cual (Claude, en el chat, no en un PR) y su auditoría en docs/revision-estructural.md | [E8_revision-ia.md](E8_revision-ia.md) | `abfed7a` | Chat (sin enlace): prompt literal en docs/lab2-ia.md, Entrada 2 |
