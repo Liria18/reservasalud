@@ -32,6 +32,34 @@ Docker Desktop con integración WSL: `oralab-26ai` aparece en `docker ps -a` (Ex
 - El zip no estaba descargado: lo descargué del aula virtual y lo copié desde /mnt/c.
 - La API no está en el 8000 de la guía sino en el 18000: lo comprobé en compose.yaml y conftest.py.
 
+### Parte C · Diagnóstico (01/12/2026)
+**SonarQube Cloud (main, análisis automático) · E4**
+
+| Medida | Valor |
+|---|---|
+| Lines of Code | 622 |
+| Maintainability | A · 0 issues de mantenibilidad (27 en total: 9 de seguridad y 18 de fiabilidad High) |
+| Technical Debt | 36 min |
+| Technical Debt Ratio | 0,2 % |
+| Security | 9 issues (rating E; 3 blocker) · 0 hotspots |
+| Duplications | 0,0 % |
+
+**Ruff · E5:** `ruff check src` da 1 error (B904 en la línea 79). V(G) con C901: crear_tablas 3 · reservar 13 · cancelar 5 · historial 2.
+V(G)(cancelar) a mano = 4 if + 1 = 5, igual que Ruff. Sin controlar el reloj solo 3 de sus 5 caminos son deterministas. Umbral propuesto para el código nuevo: V(G) ≤ 10.
+
+**Hotspots y bus factor · E5**
+
+| Archivo | Cambios | Σ V(G) | Cambios × V(G) |
+|---|---|---|---|
+| servicio_citas.py | 10 | 23 | 230 |
+| main.py | 3 | 5 | 15 |
+
+Hotspot: servicio_citas.py (unas 15 veces más que main.py). El 80 % de sus cambios son de Marta Ruiz (8 de 10): bus factor 1. Solo 4 de los 15 commits siguen Conventional Commits.
+
+**Ratio de deuda:** 36 min / (30 min/línea × 622 líneas) = 36 / 18 660 = 0,19 % ≈ 0,2 % → A. Coincide con el sqale_debt_ratio, pero no refleja el riesgo real (V(G) 13, hotspot, bus factor 1, sin pruebas y con una inyección SQL).
+
+**Vulnerabilidad:** el historial concatena el teléfono en el SQL (servicio_citas.py:179). Con un teléfono manipulado, la API devolvió las 4 citas de todos los pacientes. SonarQube la marca como pythonsecurity:S3649, Blocker. Borrador de aviso privado GHSA-rg36-6j79-x53m: High, CVSS v4 8,7, CWE-89, plazo de 7 días según el plan (08/12/2026). Se corrige en la Parte E con una prueba en rojo y después en verde.
+
 ## Sesión 2 (Partes D a F)
 
 ## Sesión 3 (Partes G y H)
