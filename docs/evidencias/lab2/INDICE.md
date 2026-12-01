@@ -8,3 +8,6 @@
 | E3 | Reserva creada, historial y SMS en Mailpit | [E3_20261130T194704Z.txt](E3_20261130T194704Z.txt) | `90a4f3d` |  |
 | E4 | Línea base de SonarQube Cloud en main | [E4_20261201T092306Z.txt](E4_20261201T092306Z.txt) | `aabad04` |  |
 | E5 | Hotspots y bus factor del historial; V(G) con Ruff | [E5_20261201T141948Z.txt](E5_20261201T141948Z.txt) | `aabad04` |  |
+| E7a | Prueba de inyección SQL en rojo antes de corregir | [E7a_20261201T144948Z.txt](E7a_20261201T144948Z.txt) | `bbb54c8` |  |
+| E7b | Prueba de inyección SQL en verde tras la consulta parametrizada | [E7b_20261201T145031Z.txt](E7b_20261201T145031Z.txt) | `bbb54c8` |  |
+| E6 | Suite de caracterización completa en verde | [E6_20261201T145032Z.txt](E6_20261201T145032Z.txt) | `bbb54c8` |  |
