@@ -45,5 +45,5 @@ Es la única opción que vuelve las reglas probables sin Docker y de forma deter
   - Si la suite unitaria necesita Docker o tarda más de 50 ms por prueba de media (RC-3).
   - Si aparece cualquier excepción `ignore_imports` en import-linter sin su ADR.
   - Si en la v1.1.0 (Lab 3) más del 30 % de los PR de funcionalidad tienen que modificar a la vez el dominio y un adaptador por motivos técnicos.
-  
+
   En cualquiera de esos casos, revisaremos la decisión en una nueva ADR.
