@@ -92,3 +92,4 @@ Hotspot: servicio_citas.py (unas 15 veces más que main.py). El 80 % de sus camb
 ## Sesión 3 (Partes G y H)
 
 ## Sesión 4 (Partes I y J)
+<- La API no está en el 8000 de la guía sino en el 18000: lo comprobé en compose.yaml y prueba de fuego de G3: PR inocente que no se fusiona -->
