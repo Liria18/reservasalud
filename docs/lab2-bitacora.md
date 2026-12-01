@@ -62,6 +62,33 @@ Hotspot: servicio_citas.py (unas 15 veces más que main.py). El 80 % de sus camb
 
 ## Sesión 2 (Partes D a F)
 
+**Fecha:** 01/12/2026
+
+### Parte D · Plan de ACS v0.1 y ADR-0001
+- PR #9: `docs/quality/PLAN-ACS.md` v0.1, con la línea base de la Parte C, los requisitos RC-1 a RC-5 (ISO/IEC 25010:2023 con GQM; RC-5 es el borrador del SLO para el Lab 5), los gates G0 a G6 con sus cinco elementos y 6 riesgos (R1: bus factor). ADR-0001: puertos y adaptadores frente a capas clásicas, solo E2E o reescribir.
+- Revisión de @ireneyss con Conventional Comments (praise, question, suggestion y nitpick). Respondí y apliqué los cambios en el mismo PR: RC-3 de 50 ms queda como umbral provisional hasta medir E10, añadí las métricas DORA en §12 y el procedimiento break-glass en §7. Después aprobó y fusioné.
+
+### Parte E · Caracterización y corrección de la inyección SQL
+- PR #13 (`test:`): 32 casos de caracterización (18 funciones), con EP y BVA del horario (07:45, 08:00, 08:15, 10:00, 10:10, 19:15, 19:30 y 19:45, más el fin de semana). Revisión de Irene: reforcé dos pruebas (el historial con espacios compara el JSON completo y el 404 comprueba que no cambia nada más) y lo aprobó.
+- Comportamientos sospechosos fijados, sin corregir: #10, citas solapadas (la de las 10:15 va a la misma cardióloga que la de las 10:00), y #11, cardiología a las 19:30 que termina a las 20:15.
+- No determinista: la regla de las 24 h y «ya ha pasado» dependen de `datetime.now()`. Se probarán en la Parte G con RelojFijo.
+- PR #15 (`fix(seguridad):`): consulta parametrizada en `historial`. E7a en rojo (código 1) → E7b en verde, y E6 con 33 casos en verde. Con el contenedor reconstruido, el ataque devuelve `[]`. El aviso GHSA-rg36-6j79-x53m quedó cerrado sin publicar, con la versión corregida 1.0.0.
+
+### Parte F · Revisión estructural y revisión con IA
+- PR #17: `docs/revision-estructural.md`, con 8 hallazgos propios (SRP, DIP, capa HTTP, OCP, DRY más `quit()` sin `finally`, long method, efecto lateral en el constructor y B904) y la auditoría de 13 comentarios de la IA: 9 correctos, 3 discutibles y 1 alucinación (citó «OWASP A03» para la inyección, que en el Top 10:2025 es A05). Dos afirmaciones comprobadas ejecutando: con el SMTP caído, HTTP 500 pero la cita queda guardada; el contenedor va en UTC (15:14 frente a 16:14 en Madrid).
+- E8: la revisión de la IA tal cual (Claude, en el chat). Entrada 2 en `docs/lab2-ia.md`.
+
+### Revisiones al compañero (F.4, criterio 7)
+- Plan de ACS de @ireneyss, revisión con Conventional Comments: https://github.com/ireneyss/reservasalud/pull/9
+- Caracterización de @ireneyss (praise, question sobre el reinicio de ids, suggestion de comprobar que el 404 no envía SMS y nitpick de comprobar `inicio` en los casos 201): https://github.com/ireneyss/reservasalud/pull/12
+- Aprobaciones en sus PR #26 (gates G0 a G2) y #29 (pruebas de fuego): https://github.com/ireneyss/reservasalud/pull/26 y https://github.com/ireneyss/reservasalud/pull/29
+
+### Qué me bloqueó y cómo lo resolví
+- Los heredocs largos se ven mezclados en la terminal: compruebo cada archivo con `md5sum`.
+- La rama de la corrección salía de la primera versión de las pruebas: la rehice desde `main` con `git cherry-pick` antes de abrir el PR, sin hacer ningún force push sobre un PR.
+- `gh pr view --json reviewDecision` sale vacío mientras el ruleset pide 0 aprobaciones: compruebo las aprobaciones con la API de reviews.
+
+
 ## Sesión 3 (Partes G y H)
 
 ## Sesión 4 (Partes I y J)
