@@ -91,4 +91,29 @@ Hotspot: servicio_citas.py (unas 15 veces más que main.py). El 80 % de sus camb
 
 ## Sesión 3 (Partes G y H)
 
+**Fecha:** 01/12/2026
+
+### Parte G · Refactorización a puertos y adaptadores
+- PR #20 (`refactor:`), con 5 commits, uno por paso, y la caracterización en verde (33) después de cada uno:
+  - G.2: dominio (errores, modelos y puertos como `Protocol`).
+  - G.3: casos de uso `ReservarCita`, `CancelarCita` y `ConsultarHistorial` (Entrada 3 de IA).
+  - G.4: adaptadores SQL, SMTP (con `with`) y reloj.
+  - G.5: raíz de composición en `api/app.py`.
+  - G.6: borrado de `servicio_citas.py`.
+- E9: los 5 commits, `No such file or directory` para el heredado y 33 passed.
+- Decisión: `agenda.solapa()` compara solo la hora de inicio, igual que el heredado, así que el comportamiento del Issue #10 se mantiene a propósito. Los puertos por defecto de `dependencias_de_produccion` son los de mi `compose.yaml` (15432 y 11025).
+- PR #22 (`test:`): 18 pruebas unitarias con fake (RepositorioEnMemoria), spy (NotificadorEspia) y stub (RelojFijo). La regla de las 24 h por fin es determinista: 24 h 1 min se permite, 24 h exactas se permiten (`<`) y 23 h 59 min se rechaza. `test_api.py` comprueba la traducción a 404, 409 y 422.
+- Mediciones (E10a, 5 ejecuciones): caracterización 33 pruebas, 3,213 s → **97,4 ms/prueba**; unitarias 18 pruebas, 0,093 s → **5,1 ms/prueba**. E10b: 18 passed con la lista de contenedores vacía.
+- Cálculo para 400 pruebas: todas de caracterización, 400 × 97,4 ms = 38,96 s; pirámide del 90 %, 0,9 × 400 × 5,1 + 0,1 × 400 × 97,4 = 5,73 s → unas **6,8 veces** más rápida. RC-3 se cumple (5,1 ms ≤ 50 ms y sin Docker).
+
+### Parte H · La arquitectura como prueba
+- Tres contratos de import-linter en `pyproject.toml` (capas y dos `forbidden`): 3 kept.
+- Prueba de fuego (E11a): `import smtplib` y `from sqlalchemy import text` en `dominio/modelos.py` → 1 kept, **2 broken** y código 1. Se rompe también el contrato de los casos de uso sin tocar `aplicacion/`, por la dependencia transitiva `aplicacion → dominio.modelos → sqlalchemy`. Tras `git restore`, E11b: 3 kept, 0 broken.
+- ADR-0002: import-linter frente a revisión manual, una prueba propia con `ast` o no hacer nada. Riesgo aceptado: `ignore_imports` sin justificar. PR #24.
+
+### Qué me bloqueó y cómo lo resolví
+- `ruff check src` fallaba por el B904 del archivo heredado mientras seguía existiendo: comprobé solo los paquetes nuevos hasta borrarlo en G.6.
+- Para no repetir el lío de ramas de la Parte E, abrí la rama de las pruebas unitarias después de fusionar el PR de la refactorización.
+
+
 ## Sesión 4 (Partes I y J)
