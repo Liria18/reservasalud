@@ -3,8 +3,8 @@
 | ID | Qué demuestra | Archivo | Commit | Enlace (PR, ejecución del pipeline o Release) |
 |---|---|---|---|---|
 | E1 | Versiones del equipo | [E1_20261130T193329Z.txt](E1_20261130T193329Z.txt) | `75f5801` |  |
-| E2 | Push directo a main rechazado por el ruleset | [E2_20261130T193329Z.txt](E2_20261130T193329Z.txt) | `372d3b2` |  |
-| E2b | Ruleset activo en el repositorio | [E2b_20261130T193332Z.txt](E2b_20261130T193332Z.txt) | `75f5801` |  |
+| E2 | Push directo a main rechazado por el ruleset | [E2_20261130T193329Z.txt](E2_20261130T193329Z.txt) | `372d3b2` | Rechazo de GitHub en la propia evidencia (push directo) |
+| E2b | Ruleset activo en el repositorio | [E2b_20261130T193332Z.txt](E2b_20261130T193332Z.txt) | `75f5801` | https://github.com/Liria18/reservasalud/rules/28420638 |
 | E3 | Reserva creada, historial y SMS en Mailpit | [E3_20261130T194704Z.txt](E3_20261130T194704Z.txt) | `90a4f3d` |  |
 | E4 | Línea base de SonarQube Cloud en main | [E4_20261201T092306Z.txt](E4_20261201T092306Z.txt) | `aabad04` |  |
 | E5 | Hotspots y bus factor del historial; V(G) con Ruff | [E5_20261201T141948Z.txt](E5_20261201T141948Z.txt) | `aabad04` |  |
@@ -18,5 +18,10 @@
 | E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261201T164618Z.txt](E10b_20261201T164618Z.txt) | `c90d47b` |  |
 | E11a | Prueba de fuego: dos contratos rotos | [E11a_20261201T165449Z.txt](E11a_20261201T165449Z.txt) | `694a141` |  |
 | E11b | Tres contratos de arquitectura cumplidos | [E11b_20261201T165449Z.txt](E11b_20261201T165449Z.txt) | `694a141` |  |
-| E13a | G1 en rojo: Trivy bloquea la CVE de python-multipart | [E13a_20261201T174425Z.txt](E13a_20261201T174425Z.txt) | `1976153` |  |
-| E13b | G1 y G2 en verde: cuatro checks superados | [E13b_20261201T180053Z.txt](E13b_20261201T180053Z.txt) | `2ed4343` |  |
+| E13a | G1 en rojo: Trivy bloquea la CVE de python-multipart | [E13a_20261201T174425Z.txt](E13a_20261201T174425Z.txt) | `1976153` | https://github.com/Liria18/reservasalud/actions/runs/46700211769 · PR https://github.com/Liria18/reservasalud/pull/27 |
+| E13b | G1 y G2 en verde: cuatro checks superados | [E13b_20261201T180053Z.txt](E13b_20261201T180053Z.txt) | `2ed4343` | https://github.com/Liria18/reservasalud/actions/runs/46708621987 · PR https://github.com/Liria18/reservasalud/pull/27 |
+| E12a | G0: Gitleaks bloquea un secreto | [E12a_20261201T181336Z.txt](E12a_20261201T181336Z.txt) | `ef96a88` | Local: hook de pre-commit (G0), commit no creado |
+| E12b | G0: import-linter bloquea un import prohibido | [E12b_20261201T181337Z.txt](E12b_20261201T181337Z.txt) | `ef96a88` | Local: hook de pre-commit (G0), commit no creado |
+| E14a | G1: Semgrep bloquea SQL construido con cadenas | [E14a_20261201T181649Z.txt](E14a_20261201T181649Z.txt) | `4c0f4d2` | https://github.com/Liria18/reservasalud/actions/runs/46712733313 · PR https://github.com/Liria18/reservasalud/pull/28 (cerrado sin fusionar) |
+| E14b | G3: la fusión sin aprobación se rechaza | [E14b_20261201T181816Z.txt](E14b_20261201T181816Z.txt) | `0b9c733` | https://github.com/Liria18/reservasalud/pull/29 (cerrado sin fusionar) |
+| E14c | G3: estado del PR sin aprobación | [E14c_20261201T181817Z.txt](E14c_20261201T181817Z.txt) | `0b9c733` | https://github.com/Liria18/reservasalud/pull/29 (cerrado sin fusionar) |
