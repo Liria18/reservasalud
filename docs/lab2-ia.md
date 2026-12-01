@@ -13,6 +13,20 @@ He leído la política de uso de IA de la asignatura.
 - **Qué hace (con mis palabras; línea a línea si es corto):** el plan implanta los gates de forma progresiva (Tema 3, §3.8.5): primero como soft gates y después endurecidos. La regla pull_request obliga a que todo cambio en main entre por PR (un push directo se rechaza con GH013), pero required_approving_review_count = 0 todavía no exige aprobación. La aprobación de un propietario del código es el gate G3 y llega en la Parte I, con CODEOWNERS y el ruleset endurecido a 1 aprobación. Además, en el A.3 mi revisora aún no era colaboradora (se invita en el A.4).
 - **Evidencia de ejecución:** docs/evidencias/lab2/E2_*.txt (push directo rechazado, código de salida 1) y E2b_*.txt (ruleset «main protegida» activo)
 
+## Entrada 2
+
+- **Herramienta:** Claude (Anthropic), en el chat
+- **Prompt (literal, copiado tal cual):**
+  Actúa como revisor senior de código Python. Revisa este archivo como si fuera un Pull Request.
+  Para cada problema indica: línea, principio o regla que incumple, gravedad (alta, media, baja)
+  y una propuesta concreta de cambio. Incluye diseño (SOLID), seguridad, pruebas y estilo.
+  (seguido del contenido de src/citas_api/servicio_citas.py de la etiqueta lab2-inicio)
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** docs/evidencias/lab2/E8_revision-ia.md (revisión completa tal cual, con 20 comentarios y fragmentos de código propuestos)
+- **Dónde lo usé (parte, archivo o pregunta):** Parte F, pasos F.2 y F.3: evidencia E8 y sección 2 de docs/revision-estructural.md
+- **Propósito (para qué lo necesitaba):** obtener la revisión de una IA del servicio heredado para compararla con mi revisión SOLID y auditarla, separando aciertos, opiniones discutibles y alucinaciones
+- **Qué hace (con mis palabras; línea a línea si es corto):** es una revisión tipo PR de 20 comentarios agrupados en seguridad, diseño, fiabilidad, pruebas, rendimiento y estilo, cada uno con línea, principio, gravedad y propuesta. Detecta la inyección SQL de historial como bloqueante, la falta de inversión de dependencias, la duración duplicada, el solapamiento de citas y la falta de pruebas. No acepté ninguna propuesta sin comprobarla: la clasifiqué con pruebas en docs/revision-estructural.md.
+- **Evidencia de ejecución:** docs/evidencias/lab2/E8_revision-ia.md y la tabla de auditoría de docs/revision-estructural.md, donde cada clasificación se apoya en una línea del código, una prueba de caracterización (E6, E7a/E7b) o una ejecución
+
 <!--
 Si usáis IA: borrad la línea «No he usado IA.» y copiad el bloque de abajo una vez por cada uso,
 numerando las entradas (## Entrada 1, ## Entrada 2…). La entrada de ejemplo sin tocar no cuenta.
